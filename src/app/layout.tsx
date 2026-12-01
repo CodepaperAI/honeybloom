@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
-import { Abhaya_Libre, Cormorant_Garamond, Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 import { CtaBand } from "@/components/CtaBand";
 import { Fab } from "@/components/Fab";
 import { OfferPopup } from "@/components/OfferPopup";
@@ -12,28 +12,39 @@ import { businessJsonLd, offers, siteUrl, studio, threadingRegular } from "@/lib
 import logoImg from "../../public/images/logo.png";
 import "./globals.css";
 
-const display = Abhaya_Libre({
-  subsets: ["latin"],
+// Fonts are self-hosted (src/app/fonts, latin subset, SIL Open Font License)
+// rather than loaded with next/font/google. On Vercel the Google build-time
+// fetch returned font URLs that Turbopack could not parse ("next/font/google
+// queries have exactly one entry") and the build failed; local files make the
+// build independent of what Google serves.
+const display = localFont({
+  src: [
+    { path: "./fonts/abhaya-libre-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/abhaya-libre-700.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/abhaya-libre-800.woff2", weight: "800", style: "normal" },
+  ],
   variable: "--next-font-display",
   display: "swap",
-  weight: ["500", "700", "800"],
+  fallback: ["Georgia", "Times New Roman", "serif"],
+  adjustFontFallback: "Times New Roman",
 });
 
 // Italic accent only (the one emphasised word in the home hero headline).
 // Abhaya Libre has no italic, and a browser-faked slant looks cheap.
-const accent = Cormorant_Garamond({
-  subsets: ["latin"],
+const accent = localFont({
+  src: [{ path: "./fonts/cormorant-garamond-500-italic.woff2", weight: "500", style: "italic" }],
   variable: "--next-font-accent",
   display: "swap",
-  weight: "500",
-  style: "italic",
+  fallback: ["Georgia", "serif"],
+  adjustFontFallback: "Times New Roman",
 });
 
-const body = Montserrat({
-  subsets: ["latin"],
+// Montserrat's latin file is a variable font; it covers 400–600 on its own.
+const body = localFont({
+  src: [{ path: "./fonts/montserrat-latin-var.woff2", weight: "400 600", style: "normal" }],
   variable: "--next-font-body",
   display: "swap",
-  weight: ["400", "500", "600"],
+  fallback: ["system-ui", "Segoe UI", "Arial", "sans-serif"],
 });
 
 // Before paint: "no-js" becomes "js" (motion may hide things), plus

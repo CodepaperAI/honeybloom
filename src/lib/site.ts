@@ -419,36 +419,68 @@ export const promises = [
   },
 ];
 
-export const testimonials = [
+/**
+ * Client reviews, rendered by TestimonialsGrid (same card design as Adornn Brow Bar).
+ *
+ * The six below came with the original site and have no recorded source, so
+ * they show WITHOUT a Google/Facebook logo or date. To add real reviews, copy
+ * them word for word from the Google Business Profile or Facebook page and set:
+ *   source: "google" | "facebook"   (shows the logo; the section badge switches to it)
+ *   rating: 1-5                     (required for Google)
+ *   date: "YYYY-MM"                 (shown as e.g. "Aug 2026")
+ *   highlight: phrase(s) copied EXACTLY from text (marked in gold)
+ *   featured: true                  (the large card; otherwise the first one)
+ * Never write or paraphrase a review. TestimonialsGrid throws on a highlight
+ * that is not in the text, a bad date or a missing Google rating.
+ */
+export type Testimonial = {
+  name: string;
+  service: string;
+  text: string;
+  source?: "google" | "facebook";
+  rating?: number;
+  date?: string;
+  highlight?: string | string[];
+  featured?: boolean;
+};
+
+export const testimonials: Testimonial[] = [
   {
     name: "Anika S.",
     service: "Ombre brows",
     text: "The shape looked soft and balanced, not harsh. The consultation made me feel comfortable before starting.",
+    highlight: ["soft and balanced, not harsh", "made me feel comfortable"],
+    featured: true,
   },
   {
     name: "Priya M.",
     service: "Lash lift and tint",
     text: "My lashes looked lifted but still natural. It made my morning routine much quicker.",
+    highlight: "lifted but still natural",
   },
   {
     name: "Meera K.",
     service: "Hydra facial",
     text: "My skin felt fresh and hydrated after the facial, and the service felt calm from start to finish.",
+    highlight: "fresh and hydrated",
   },
   {
     name: "Nisha R.",
     service: "Threading and brow shaping",
     text: "Clean shaping, careful threading, and no rushed feeling. I liked how detailed the brow check was.",
+    highlight: "careful threading, and no rushed feeling",
   },
   {
     name: "Jasleen P.",
     service: "Basic henna",
     text: "The henna design was neat and elegant for my event. The appointment felt friendly and professional.",
+    highlight: "neat and elegant",
   },
   {
     name: "Sara A.",
     service: "Waxing services",
     text: "Comfortable appointment, clear communication, and a clean finish. I would book again for maintenance.",
+    highlight: "a clean finish",
   },
 ];
 

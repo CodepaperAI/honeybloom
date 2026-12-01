@@ -89,8 +89,20 @@ export function SiteHeader({ serviceLinks }: { serviceLinks: NavLinkItem[] }) {
   const openedAt = useRef(0);
   const closeTimer = useRef<number | undefined>(undefined);
 
+  // As in Adornn's menus: a plain "All services" first, and the one item with a
+  // current offer highlighted in gold (eyebrow threading, while the $5 price runs).
+  const threadingOffer = offers.threading.active;
   const groups: Group[] = [
-    { id: "services", label: "Services", items: [{ label: "All services and pricing", href: "/services", highlight: true }, ...serviceLinks] },
+    {
+      id: "services",
+      label: "Services",
+      items: [
+        { label: "All services", href: "/services" },
+        ...serviceLinks.map((l) =>
+          threadingOffer && l.href.includes("eyebrow-threading") ? { ...l, label: `${l.label} ${offers.threading.price}`, highlight: true } : l,
+        ),
+      ],
+    },
     { id: "about", label: "About", items: aboutNav },
   ];
   const direct: NavLinkItem[] = [

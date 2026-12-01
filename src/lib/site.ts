@@ -58,10 +58,14 @@ export const stockPhotos = {
     src: "/images/stock-hero-facial.webp",
     alt: "Client in a white robe and towel wrap relaxing with a clay face mask applied",
   },
-  // Decorative only (home hero background): shows no treatment.
+  // Decorative only (home hero background): shows no treatment. Pexels photo by
+  // Marvin Malmis Ponce (Pexels licence, free commercial use), cropped from the
+  // left so the face sits right of the headline; re-encoded without metadata.
   closeUp: {
-    src: "/images/aleks-Wude2F3CMss-unsplash.jpg",
+    src: "/images/hero-closed-eyes-smile.jpg",
     alt: "",
+    w: 2560,
+    h: 2110,
   },
   brow: {
     src: "/images/stock-brow-styling.webp",
@@ -484,10 +488,15 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
+// Gallery "Treatment stories". `serviceTitle` must match a `services` title:
+// GalleryStories uses it to link the card (landing page, else the /services
+// section), so every card links somewhere.
 export const galleryStories = [
   {
     title: "Soft powder brow refresh",
     service: "Microshading",
+    serviceTitle: "Microshading & Ombre Brows",
+    linkLabel: "Microshading and ombre brows",
     image: stockPhotos.brow.src,
     imageAlt: stockPhotos.brow.alt,
     description: "A natural-looking brow finish for a client who wanted fuller shape without a heavy makeup effect.",
@@ -495,6 +504,8 @@ export const galleryStories = [
   {
     title: "Lifted everyday lashes",
     service: "Lash Lift & Tinting",
+    serviceTitle: "Lash Lift & Tinting",
+    linkLabel: "Lash lift and tint",
     image: stockPhotos.lashes.src,
     imageAlt: stockPhotos.lashes.alt,
     description: "A low-maintenance lash result designed for definition, curl, and a softer daily routine.",
@@ -502,13 +513,17 @@ export const galleryStories = [
   {
     title: "Gentle soy-based waxing care",
     service: "Nufree Waxing",
-    image: "/images/nufree_wax.png",
-    imageAlt: "Smooth skin hair removal result using Nufree",
+    serviceTitle: "Nufree Waxing",
+    linkLabel: "Waxing prices",
+    image: stockPhotos.nufree.src,
+    imageAlt: stockPhotos.nufree.alt,
     description: "A gentle hair removal session using the antimicrobial, soy-based Nufree system, ideal for sensitive skin.",
   },
   {
     title: "Event-ready henna details",
     service: "Henna Services",
+    serviceTitle: "Waxing, Threading & Henna",
+    linkLabel: "Bridal henna",
     image: stockPhotos.henna.src,
     imageAlt: stockPhotos.henna.alt,
     description: "A clean floral-inspired design direction for a client preparing for a special celebration.",
@@ -516,6 +531,8 @@ export const galleryStories = [
   {
     title: "Hydrated glow facial",
     service: "Facial Treatments",
+    serviceTitle: "Facial Treatments",
+    linkLabel: "Facials and prices",
     image: stockPhotos.facial.src,
     imageAlt: stockPhotos.facial.alt,
     description: "A skin-care appointment focused on hydration, refreshed texture, and a comfortable post-facial glow.",
@@ -523,6 +540,8 @@ export const galleryStories = [
   {
     title: "Elegant event makeup look",
     service: "Makeup Services",
+    serviceTitle: "Bridal & Event Makeup",
+    linkLabel: "Bridal and event makeup",
     image: stockPhotos.makeup.src,
     imageAlt: stockPhotos.makeup.alt,
     description: "A natural yet glamorous makeup style designed for a special event, highlighting glowing skin and defined eyes.",

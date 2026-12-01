@@ -148,8 +148,13 @@ export const DO_NOT_USE = {
   // Opened and checked 2026-12-01:
   "/images/aleks-Wude2F3CMss-unsplash.jpg":
     "Verified: an extreme close-up of a brown eye with mascara and a natural brow. " +
-    "It shows no treatment, so it is used ONLY as a decorative background (home hero, " +
-    'with alt=""). Never caption it as a Honey Bloom result.',
+    "It shows no treatment. Was the home hero background until 2026-12-02 (replaced by " +
+    "/images/hero-closed-eyes-smile.jpg). Never caption it as a Honey Bloom result.",
+  "/images/hero-closed-eyes-smile.jpg":
+    "Verified 2026-12-02: Pexels stock portrait (Marvin Malmis Ponce, Pexels licence) of " +
+    "a smiling woman with closed eyes, groomed brows, lashes and soft makeup. Supplied by " +
+    'the user for the home hero, where it is decorative (alt=""). It is not a Honey Bloom ' +
+    "client or result: never caption it as one or use it as a before/after.",
   "/images/milky-way-lashes-GEct9d7zgos-unsplash.jpg":
     "Verified: long, wispy lashes that read as EXTENSIONS. Honey Bloom does not offer " +
     "extensions, so showing it as a result would misrepresent the service.",

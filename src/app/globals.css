@@ -829,6 +829,9 @@ html:not(.menu-open) .site-header.is-over-dark:not(.is-scrolled) .nav-item.is-op
 .post-card__meta { font-size: .8125rem; color: var(--ink-soft); }
 .post-card__cat { font-size: .6875rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 .post-card p { color: var(--ink-soft); font-size: .9375rem; margin: 0; }
+.post-card__more { display: inline-flex; align-items: center; gap: 6px; justify-self: start; margin-top: 4px; font-size: .8125rem; font-weight: 600; color: var(--accent); text-decoration: underline; text-decoration-color: var(--honey); text-underline-offset: .35em; }
+.post-card__more .icon { width: 14px; height: 14px; transition: transform var(--dur) var(--ease); }
+@media (hover: hover) { .post-card:hover .post-card__more .icon { transform: translateX(3px); } }
 @media (hover: hover) { .post-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); } .post-card:hover .media img { transform: scale(1.05); } }
 .post-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin-top: var(--space-2); font-size: .875rem; color: var(--ink-soft); }
 .post-meta span { color: var(--accent); font-weight: 600; }
@@ -912,7 +915,7 @@ html:not(.menu-open) .site-header.is-over-dark:not(.is-scrolled) .nav-item.is-op
    a gold caps line naming the city, underlined treatment links, then the buttons. */
 :root { --font-accent: var(--next-font-accent), "Cormorant Garamond", Georgia, serif; }
 .hero--editorial .hero__frame { min-height: max(680px, 100vh); min-height: max(680px, 100svh); align-items: center; }
-.hero--editorial .hero__media img { object-position: 62% 42%; }
+.hero--editorial .hero__media img { object-position: 70% 32%; }
 .hero--editorial .hero__frame::after {
   background:
     linear-gradient(180deg, color-mix(in oklch, var(--color-black-panel) 50%, transparent) 0%, transparent 22%, transparent 72%, color-mix(in oklch, var(--color-black-panel) 55%, transparent) 100%),
@@ -920,7 +923,7 @@ html:not(.menu-open) .site-header.is-over-dark:not(.is-scrolled) .nav-item.is-op
 }
 @media (max-width: 1023px) {
   .hero--editorial .hero__frame::after { background: linear-gradient(180deg, color-mix(in oklch, var(--color-black-panel) 55%, transparent) 0%, color-mix(in oklch, var(--color-black-panel) 62%, transparent) 50%, color-mix(in oklch, var(--color-black-panel) 85%, transparent) 100%); }
-  .hero--editorial .hero__media img { object-position: 58% 40%; }
+  .hero--editorial .hero__media img { object-position: 68% 30%; }
 }
 /* The whole block (headline to buttons) has to fit one screen on desktop, so the
    headline is capped by viewport HEIGHT as well as width; spacing scales with

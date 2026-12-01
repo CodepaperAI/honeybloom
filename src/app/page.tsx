@@ -116,7 +116,7 @@ export default function Home() {
       <section className="hero hero--editorial" data-hero="" aria-labelledby="hero-title">
         <div className="hero__frame">
           <div className="hero__media">
-            <Image src={stockPhotos.closeUp.src} alt="" width={3373} height={2530} priority fetchPriority="high" sizes="100vw" data-hero-img="" />
+            <Image src={stockPhotos.closeUp.src} alt="" width={stockPhotos.closeUp.w} height={stockPhotos.closeUp.h} priority fetchPriority="high" sizes="100vw" data-hero-img="" />
           </div>
           <div className="container hero__inner">
             <div className="hero__main">

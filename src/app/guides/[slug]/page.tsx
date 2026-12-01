@@ -20,7 +20,8 @@ export async function generateMetadata({
   const page = getBySlug(slug);
   if (!page || page.family !== "guide") return {};
   return {
-    title: page.title,
+    // absolute: page.title already ends with the brand; the layout template would add it twice.
+    title: { absolute: page.title },
     description: page.metaDescription,
     alternates: { canonical: page.pathname },
     openGraph: {

@@ -27,7 +27,8 @@ export async function generateMetadata({
   const page = getServicePage(service);
   if (!page) return {};
   return {
-    title: page.title,
+    // absolute: page.title already ends with the brand; the layout template would add it twice.
+    title: { absolute: page.title },
     description: page.metaDescription,
     alternates: { canonical: page.pathname },
     openGraph: {
@@ -85,7 +86,7 @@ export default async function ServiceLandingPage({
             itemListElement: page.priceTable.rows.map((r) => ({
               "@type": "Offer",
               itemOffered: { "@type": "Service", name: r.label },
-              price: r.price,
+              price: r.price.replace(/[^0-9.]/g, ""),
               priceCurrency: "CAD",
             })),
           },

@@ -21,6 +21,23 @@ export const contact = {
   postalCode: "L5B 3Y5",
 };
 
+// Google Maps links built from the street address (no API key needed).
+export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+  `${contact.businessName}, ${contact.address}`,
+)}`;
+export const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&output=embed`;
+
+// Desktop dropdown and mobile accordion. "Services" is filled in by the layout
+// from the landing-page registry (server only), so it is not listed here.
+export const aboutNav = [
+  { label: "About the studio", href: "/about" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Client stories", href: "/testimonials" },
+  { label: "FAQs", href: "/faqs" },
+  { label: "Journal", href: "/blog" },
+  { label: "Areas we serve", href: "/areas" },
+];
+
 export const navigation = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
@@ -32,39 +49,84 @@ export const navigation = [
   { label: "Contact", href: "/contact" },
 ];
 
+// Photo pool. Every entry has been opened and its alt text describes what it
+// actually shows (see src/data/landingPages/images.ts for the full register and
+// the DO_NOT_USE list: another studio's before/after, a microblading photo, a
+// massage photo and three lash-EXTENSION photos are deliberately not used).
 export const stockPhotos = {
   hero: {
     src: "/images/stock-hero-facial.webp",
-    alt: "Woman relaxing during a professional facial treatment with a towel wrap",
+    alt: "Client in a white robe and towel wrap relaxing with a clay face mask applied",
+  },
+  // Decorative only (home hero background): shows no treatment.
+  closeUp: {
+    src: "/images/aleks-Wude2F3CMss-unsplash.jpg",
+    alt: "",
   },
   brow: {
-    src: "/images/micro_shading.jpg",
-    alt: "Professional eyebrow microshading and ombre brow styling",
+    src: "/images/stock-brow-styling.webp",
+    alt: "Eyebrow shaping with tweezers on a reclined client, brow line being cleaned up",
   },
   threading: {
     src: "/images/stock-threading.webp",
-    alt: "Professional eyebrow threading service performed with precise detail",
+    alt: "Facial threading in progress, cotton thread held taut across a reclined client's brow area",
   },
   lashes: {
     src: "/images/lash_lift_purple.jpg",
-    alt: "Professional lash lift and tint enhancement",
+    alt: "Lash lift in progress with a purple silicone shield and under-eye pads, lashes being combed upward",
   },
   makeup: {
     src: "/images/makeup_service.jpg",
-    alt: "Professional bridal and event makeup application",
+    alt: "Makeup artist applying eye makeup to a bride in traditional South Asian bridal jewellery",
   },
   henna: {
     src: "/images/henna_new.jpg",
-    alt: "Beautiful woman showcasing elegant henna hand designs",
+    alt: "Detailed bridal mehndi henna covering both hands and forearms, worn with bridal jewellery",
+  },
+  hennaApplication: {
+    src: "/images/stock-henna-application.webp",
+    alt: "Henna cone applying a floral design to the back of a hand, artist and client seated together",
   },
   facial: {
     src: "/images/stock-facial-massage.webp",
-    alt: "Client receiving a relaxing facial massage in a spa treatment room",
+    alt: "Facial treatment with a warm towel being pressed over a client's cheeks and jaw",
   },
   spa: {
-    src: "/images/stock-spa-treatment.webp",
-    alt: "Relaxing spa treatment with professional massage care",
+    src: "/images/stock-hero-facial.webp",
+    alt: "Client in a white robe and towel wrap relaxing with a clay face mask applied",
   },
+  waxing: {
+    src: "/images/gallery_waxing.png",
+    alt: "Warm amber wax being spread along a client's lower leg with a wooden spatula in a treatment room",
+  },
+  nufree: {
+    src: "/images/nufree_wax.png",
+    alt: "Warm amber wax being applied along a client's forearm with a wooden spatula",
+  },
+  bride: {
+    src: "/images/bridal_makeup_gallery.jpg",
+    alt: "Finished bridal makeup look with soft glowing skin, defined eyes, tiara and veil",
+  },
+};
+
+// First-party photos and video of the studio's own treatment room, sent by the
+// client 2026-12-01. Registered (with crop notes) in
+// src/data/landingPages/images.ts: VERIFIED.studio*. Room only: no clients.
+export const studio = {
+  room: { src: "/images/studio/studio-treatment-room.jpg", w: 1600, h: 1200, alt: "Honey Bloom's private treatment room: pink treatment bed with a faux-fur throw, white dresser with roll-on wax heaters, a facial machine and LED mask" },
+  station: { src: "/images/studio/studio-wax-facial-station.jpg", w: 860, h: 1074, alt: "Treatment station with three roll-on wax heaters, a multi-function hydro-facial machine and an LED face mask under a lit mirror" },
+  bedWindow: { src: "/images/studio/studio-bed-window.jpg", w: 1600, h: 1200, alt: "Pink treatment bed with a bolster and green cushion facing the window blinds, adjustable lamp beside it" },
+  front: { src: "/images/studio/studio-room-front.jpg", w: 1600, h: 1200, alt: "The treatment room from the doorway: made-up pink bed, white dressers with gold handles, facial equipment and a floor lamp" },
+  hello: { src: "/images/studio/studio-hello-beautiful.jpg", w: 1600, h: 1200, alt: "Treatment bed with a pink \"Hello, beautiful\" mat at its foot, lit mirror and facial machines on the dresser" },
+  portrait: { src: "/images/studio/studio-room-portrait.jpg", w: 1200, h: 1600, alt: "Pink treatment bed beside a white dresser with wax heaters, an LED face mask and a facial machine, \"Hello, beautiful\" mat on the floor" },
+  bedPortrait: { src: "/images/studio/studio-bed-portrait.jpg", w: 1200, h: 1600, alt: "Made-up pink treatment bed under an adjustable LED work lamp, white cabinets alongside" },
+  lamp: { src: "/images/studio/studio-led-lamp.jpg", w: 1440, h: 1080, alt: "Treatment bed with a green cushion and an adjustable LED work lamp, glass-front cabinets to the right" },
+};
+
+/** Silent looping room tours (audio stripped). Posters are frames from the same clip. */
+export const studioVideo = {
+  tour: { src: "/videos/studio-tour.mp4", poster: "/videos/studio-tour.jpg", w: 540, h: 960 },
+  wide: { src: "/videos/studio-tour-wide.mp4", poster: "/videos/studio-tour-wide.jpg", w: 1024, h: 576 },
 };
 
 export const services = [
@@ -204,6 +266,79 @@ export const menuGroups = [
   },
 ];
 
+/* ---------------------------------------------------------------------------
+   OFFERS: the single source for every offer on the site (offer bar, pop-up,
+   /offers, home page, threading page titles, price lists and JSON-LD).
+   Switch an offer off with `active: false` and every mention disappears,
+   including the "$5" in the threading page's Google title.
+   CONFIRM WITH THE CLIENT: end date for the threading offer (set validThrough
+   as "YYYY-MM-DD" once known) and whether the two offers can be combined.
+   --------------------------------------------------------------------------- */
+export const offers = {
+  threading: {
+    active: true,
+    title: "Eyebrow threading for $5",
+    item: "Eyebrow threading",
+    menuGroup: "Threading",
+    menuItem: "Threading",
+    price: "$5",
+    priceValue: 5,
+    badge: "Limited time",
+    validThrough: null as string | null,
+    terms: "Limited-time price for eyebrow threading. Other threading areas stay at their usual menu prices.",
+  },
+  firstVisit: {
+    active: true,
+    title: "10% off your first visit",
+    percent: 10,
+    badge: "New clients",
+    terms: "For first-time clients on any service. Mention the offer when you book. Cannot be combined with other offers.",
+  },
+};
+
+/** The regular (menu) price of the item the threading offer applies to. */
+export const threadingRegular = (): string => menuPrice(offers.threading.menuGroup, offers.threading.menuItem);
+
+/** Offer price for a menu line, if an active offer applies to it. */
+export function offerFor(group: string, item: string): { price: string; was: string; badge: string } | null {
+  const t = offers.threading;
+  if (t.active && group === t.menuGroup && item === t.menuItem) return { price: t.price, was: menuPrice(group, item), badge: t.badge };
+  return null;
+}
+
+/** Price for one menu line, read from menuGroups so every page shows the same figure. */
+export function menuPrice(group: string, item: string): string {
+  const found = menuGroups.find((g) => g.title === group)?.items.find(([name]) => name === item);
+  if (!found) throw new Error(`menuPrice: "${item}" is not in the "${group}" menu group`);
+  return found[1];
+}
+
+/** Lowest numeric price in a menu group, e.g. "From $5". */
+export function fromPrice(group: string): string {
+  const values = (menuGroups.find((g) => g.title === group)?.items ?? [])
+    .map(([, price]) => Number.parseFloat(price.replace(/[^0-9.]/g, "")))
+    .filter((n) => Number.isFinite(n));
+  return values.length ? `From $${Math.min(...values)}` : "";
+}
+
+/** Card price for each service in `services`, keyed by title. */
+export const servicePrice: Record<string, string> = {
+  "Microshading & Ombre Brows": menuPrice("Permanent Make-Up", "Micro Shading"),
+  "Lash Lift & Tinting": menuPrice("Lash & Tinting", "Lash Lift & Tinting"),
+  "Facial Treatments": fromPrice("Facials"),
+  "Nufree Waxing": fromPrice("Nufree Waxing"),
+  "Waxing, Threading & Henna": fromPrice("Threading"),
+  "Bridal & Event Makeup": "By consultation",
+};
+
+/** Menu facts for the stats panel, counted from the menu itself. */
+export const menuStats = {
+  treatments: menuGroups.reduce((sum, g) => sum + g.items.length, 0),
+  groups: menuGroups.length,
+  lowest: Math.min(
+    ...menuGroups.flatMap((g) => g.items.map(([, p]) => Number.parseFloat(p.replace(/[^0-9.]/g, "")))).filter(Number.isFinite),
+  ),
+};
 
 export const bookingSteps = [
   "Choose your brow, lash, facial, waxing, threading, tinting, or henna service.",
@@ -227,6 +362,22 @@ export const appointmentNotes = [
 ];
 
 export const faqs = [
+  ...(offers.threading.active || offers.firstVisit.active
+    ? [
+        {
+          question: "Are there any offers right now?",
+          answer: [
+            offers.threading.active &&
+              `For a limited time, eyebrow threading is ${offers.threading.price} instead of ${threadingRegular()}.`,
+            offers.firstVisit.active &&
+              `First-time clients get ${offers.firstVisit.percent}% off their first visit; mention it when you book.`,
+            offers.firstVisit.active && offers.firstVisit.terms.includes("combined") && "Offers cannot be combined.",
+          ]
+            .filter(Boolean)
+            .join(" "),
+        },
+      ]
+    : []),
   {
     question: "Do I need a consultation before microshading or ombre brows?",
     answer:
@@ -351,6 +502,8 @@ export const pages = [
   { path: "/", priority: 1 },
   { path: "/about", priority: 0.8 },
   { path: "/services", priority: 0.95 },
+  { path: "/offers", priority: 0.9 },
+  { path: "/areas", priority: 0.7 },
   { path: "/gallery", priority: 0.75 },
   { path: "/testimonials", priority: 0.65 },
   { path: "/faqs", priority: 0.75 },
@@ -359,6 +512,24 @@ export const pages = [
   { path: "/blog", priority: 0.7 },
 ];
 
+/** Offer JSON-LD for the limited-time threading price (empty when the offer is off). */
+export function threadingOfferLd() {
+  const t = offers.threading;
+  if (!t.active) return [];
+  return [
+    {
+      "@type": "Offer",
+      name: `${t.item} in ${contact.city}, ${t.price}`,
+      description: `${t.item} for ${t.price} for a limited time (regular ${threadingRegular()}).`,
+      price: String(t.priceValue),
+      priceCurrency: "CAD",
+      url: `${siteUrl}/offers`,
+      ...(t.validThrough ? { validThrough: t.validThrough } : {}),
+      itemOffered: { "@type": "Service", name: "Eyebrow threading", areaServed: contact.city },
+    },
+  ];
+}
+
 export function businessJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -366,7 +537,8 @@ export function businessJsonLd() {
     "@id": `${siteUrl}/#business`,
     name: contact.businessName,
     url: siteUrl,
-    image: `${siteUrl}${stockPhotos.hero.src}`,
+    // Real photos of the premises first: Google uses these for the business.
+    image: [studio.room, studio.front, studio.station, studio.portrait].map((p) => `${siteUrl}${p.src}`),
     description:
       "Professional beauty salon and medical esthetician studio specializing in microshading, ombre brows, lash lifts, facials, waxing, threading, tinting, and henna services.",
     telephone: "+14377716094",
@@ -384,15 +556,22 @@ export function businessJsonLd() {
       addressCountry: "CA",
     },
     priceRange: "$$",
-    areaServed: ["Mississauga", "Greater Toronto Area"],
-    makesOffer: services.map((service) => ({
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        name: service.title,
-        description: service.text,
-      },
-    })),
+    areaServed: [
+      { "@type": "City", name: "Mississauga", containedInPlace: { "@type": "State", name: "Ontario" } },
+      "Greater Toronto Area",
+    ],
+    knowsAbout: ["Eyebrow threading", "Waxing", "Facials", "Microshading", "Lash lift", "Henna"],
+    makesOffer: [
+      ...threadingOfferLd(),
+      ...services.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.text,
+        },
+      })),
+    ],
   };
 }
 

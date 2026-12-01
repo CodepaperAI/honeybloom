@@ -1,37 +1,41 @@
-import { CalendarCheck, Mail, MapPin, Phone } from "lucide-react";
-import { contact } from "@/lib/site";
+import { contact, directionsUrl } from "@/lib/site";
 
+// Label | value list of the studio's contact details.
 export function ContactBlock() {
   return (
-    <div className="contact-list" aria-label="Honey Bloom Beauty contact details">
-      <a href={contact.phoneHref}>
-        <Phone aria-hidden="true" size={20} />
-        <span>
-          <b>Phone</b>
-          {contact.phone}
-        </span>
-      </a>
-      <a href={`mailto:${contact.email}`}>
-        <Mail aria-hidden="true" size={20} />
-        <span>
-          <b>Email</b>
-          {contact.email}
-        </span>
-      </a>
-      <div>
-        <MapPin aria-hidden="true" size={20} />
-        <span>
-          <b>Location</b>
-          {contact.address}
-        </span>
+    <dl className="info-list" aria-label="Honey Bloom Beauty contact details" data-reveal="">
+      <div className="info-item">
+        <dt>Phone</dt>
+        <dd>
+          <a href={contact.phoneHref}>{contact.phone}</a>
+        </dd>
       </div>
-      <div>
-        <CalendarCheck aria-hidden="true" size={20} />
-        <span>
-          <b>Hours</b>
-          By appointment
-        </span>
+      <div className="info-item">
+        <dt>WhatsApp</dt>
+        <dd>
+          <a href={contact.whatsAppHref} target="_blank" rel="noopener noreferrer">
+            Message {contact.phone}
+          </a>
+        </dd>
       </div>
-    </div>
+      <div className="info-item">
+        <dt>Email</dt>
+        <dd>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        </dd>
+      </div>
+      <div className="info-item">
+        <dt>Studio</dt>
+        <dd>
+          <a href={directionsUrl} target="_blank" rel="noopener noreferrer">
+            {contact.address}
+          </a>
+        </dd>
+      </div>
+      <div className="info-item">
+        <dt>Hours</dt>
+        <dd>By appointment. Please message or call before visiting.</dd>
+      </div>
+    </dl>
   );
 }

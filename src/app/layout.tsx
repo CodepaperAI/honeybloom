@@ -1,55 +1,77 @@
 import type { Metadata, Viewport } from "next";
-import { Abhaya_Libre, Montserrat } from "next/font/google";
+import Image from "next/image";
+import { Abhaya_Libre, Cormorant_Garamond, Montserrat } from "next/font/google";
+import { CtaBand } from "@/components/CtaBand";
+import { Fab } from "@/components/Fab";
+import { OfferPopup } from "@/components/OfferPopup";
+import { SiteEffects } from "@/components/SiteEffects";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { businessJsonLd, siteUrl, stockPhotos } from "@/lib/site";
+import { landingNavGroups } from "@/data/landingPages";
+import { businessJsonLd, offers, siteUrl, studio, threadingRegular } from "@/lib/site";
+import logoImg from "../../public/images/logo.png";
 import "./globals.css";
 
 const display = Abhaya_Libre({
   subsets: ["latin"],
   variable: "--next-font-display",
   display: "swap",
-  weight: "700",
+  weight: ["500", "700", "800"],
+});
+
+// Italic accent only (the one emphasised word in the home hero headline).
+// Abhaya Libre has no italic, and a browser-faked slant looks cheap.
+const accent = Cormorant_Garamond({
+  subsets: ["latin"],
+  variable: "--next-font-accent",
+  display: "swap",
+  weight: "500",
+  style: "italic",
 });
 
 const body = Montserrat({
   subsets: ["latin"],
   variable: "--next-font-body",
   display: "swap",
-  weight: "400",
+  weight: ["400", "500", "600"],
 });
+
+// Before paint: "no-js" becomes "js" (motion may hide things), plus
+// "return-visit" once the intro has played this session (short preloader).
+const BOOT = `(function(d){var c=d.documentElement.classList;c.remove('no-js');c.add('js');try{if(sessionStorage.getItem('hb-intro-seen'))c.add('return-visit');if(sessionStorage.getItem('hb-promo-off'))c.add('promo-off')}catch(e){}})(document);`;
+
+// The home page's Google title and snippet: the three core services, the city,
+// and the live offers (they drop out by themselves when an offer is switched off).
+const HOME_TITLE = "Threading, Waxing & Facials in Mississauga | Honey Bloom Beauty";
+const HOME_DESCRIPTION = [
+  offers.threading.active
+    ? `Eyebrow threading in Mississauga now just ${offers.threading.price} (regular ${threadingRegular()}), limited time.`
+    : "Eyebrow threading, waxing and facials in Mississauga.",
+  offers.firstVisit.active ? `${offers.firstVisit.percent}% off your first visit.` : "",
+  "Waxing, facials, lash lifts and brows at 50 Sussex Gate.",
+]
+  .filter(Boolean)
+  .join(" ");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: "Honey Bloom Beauty",
   title: {
-    default: "Honey Bloom Beauty | Beauty Salon & Medical Esthetician in Mississauga",
+    default: HOME_TITLE,
     template: "%s | Honey Bloom Beauty",
   },
-  description:
-    "Honey Bloom Beauty is a professional beauty salon and medical esthetician studio specializing in microshading, ombre brows, lash lifts, facials, waxing, threading, tinting, and henna services.",
+  description: HOME_DESCRIPTION,
   keywords: [
-    "Beauty Salon",
-    "Medical Esthetician",
-    "Microshading",
-    "Ombre Brows",
-    "Lash Lift",
-    "Facial Treatments",
-    "Waxing Services",
-    "Threading Services",
-    "Eyebrow Tinting",
-    "Lash Tinting",
-    "Henna Services",
-    "Brow Studio",
-    "Beauty Spa",
-    "Skincare Treatments",
-    "Beauty Services",
-    "Lash Studio",
-    "Beauty Clinic",
-    "Facial Spa",
-    "Beauty Expert",
-    "Brow Specialist",
-    "Mississauga beauty salon",
+    "eyebrow threading Mississauga",
+    "threading Mississauga",
+    "waxing Mississauga",
+    "Brazilian wax Mississauga",
+    "facials Mississauga",
+    "HydraFacial Mississauga",
+    "lash lift Mississauga",
+    "microshading Mississauga",
+    "henna Mississauga",
+    "beauty salon Mississauga",
   ],
   authors: [{ name: "Honey Bloom Beauty", url: siteUrl }],
   creator: "Honey Bloom Beauty",
@@ -58,17 +80,16 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Honey Bloom Beauty | Brows, Lashes, Facials & Beauty Care",
-    description:
-      "Personalized brow artistry, lash lifts, skincare treatments, waxing, threading, tinting, and henna services by Honey Bloom Beauty.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     url: "/",
     siteName: "Honey Bloom Beauty",
     images: [
       {
-        url: stockPhotos.hero.src,
-        width: 1800,
-        height: 1200,
-        alt: stockPhotos.hero.alt,
+        url: studio.room.src,
+        width: studio.room.w,
+        height: studio.room.h,
+        alt: studio.room.alt,
       },
     ],
     locale: "en_CA",
@@ -76,10 +97,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Honey Bloom Beauty | Beauty Salon & Medical Esthetician",
-    description:
-      "Microshading, ombre brows, lash lifts, facials, waxing, threading, tinting, and henna services.",
-    images: [stockPhotos.hero.src],
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [studio.room.src],
   },
   category: "Beauty salon",
   robots: {
@@ -106,16 +126,45 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Service landing pages for the header dropdown. Resolved here on the server
+  // so the client header only ever receives label/href pairs.
+  // Threading, waxing and facials lead (the services the site is built to rank for).
+  const FIRST = ["threading", "waxing", "brazilian", "facial", "hydrafacial"];
+  const rank = (href: string) => {
+    const i = FIRST.findIndex((k) => href.includes(k));
+    return i === -1 ? FIRST.length : i;
+  };
+  const serviceLinks = [...(landingNavGroups().find((g) => g.title === "Services")?.links ?? [])].sort((a, b) => rank(a.href) - rank(b.href));
+
   return (
-    <html lang="en-CA">
-      <body className={`${display.variable} ${body.variable}`}>
+    // The font variables go on <html>: tokens.css reads them on :root, and a
+    // variable set only on <body> leaves --font-display/--font-body invalid.
+    // data-scroll-behavior: lets Next switch off the CSS smooth scrolling while it
+    // moves to the top of a new page (in-page anchor links stay smooth).
+    <html lang="en-CA" className={`no-js ${display.variable} ${accent.variable} ${body.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: BOOT }} />
+      </head>
+      <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd()) }} />
         <a className="skip-link" href="#main">
           Skip to main content
         </a>
-        <SiteHeader />
-        {children}
+        <div className="preloader" aria-hidden="true">
+          <div className="preloader__inner">
+            <Image className="preloader__logo" src={logoImg} alt="" priority sizes="300px" />
+            <span className="preloader__bar" />
+          </div>
+        </div>
+        <SiteHeader serviceLinks={serviceLinks} />
+        <main id="main">
+          {children}
+          <CtaBand />
+        </main>
         <SiteFooter />
+        <Fab />
+        <OfferPopup />
+        <SiteEffects />
       </body>
     </html>
   );

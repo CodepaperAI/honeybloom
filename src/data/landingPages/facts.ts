@@ -131,9 +131,62 @@ export interface AreaTravel {
   source: string;
 }
 
-export const AREA_TRAVEL: AreaTravel[] = [];
+// Measured 2026-12-01 with OSRM (router.project-osrm.org, driving profile) from
+// each city's civic centre to the salon (Nominatim geocode of 50 Sussex Gate:
+// 43.5923, -79.6356). driveMinutesLow is OSRM's free-flow time; the high end
+// adds 50% because OSRM ignores traffic. mainRoads are the named roads carrying
+// the most distance on that route, read from the OSRM step list.
+export interface AreaRoute extends AreaTravel {
+  measuredFrom: string;
+  mainRoads: string[];
+}
 
-export function requireAreaTravel(areaSlug: string): AreaTravel {
+const OSRM = "OSRM driving route, router.project-osrm.org, measured 2026-12-01";
+
+export const AREA_TRAVEL: AreaRoute[] = [
+  {
+    areaSlug: "etobicoke",
+    areaName: "Etobicoke",
+    distanceKm: 15.1,
+    driveMinutesLow: 17,
+    driveMinutesHigh: 26,
+    measuredFrom: "Etobicoke Civic Centre",
+    mainRoads: ["the QEW", "Hurontario Street", "Kipling Avenue"],
+    source: OSRM,
+  },
+  {
+    areaSlug: "brampton",
+    areaName: "Brampton",
+    distanceKm: 19.8,
+    driveMinutesLow: 19,
+    driveMinutesHigh: 29,
+    measuredFrom: "Brampton City Hall",
+    mainRoads: ["Highway 410", "Highway 403", "Queen Street East", "Hurontario Street"],
+    source: OSRM,
+  },
+  {
+    areaSlug: "oakville",
+    areaName: "Oakville",
+    distanceKm: 22.8,
+    driveMinutesLow: 19,
+    driveMinutesHigh: 29,
+    measuredFrom: "Oakville Town Hall",
+    mainRoads: ["Highway 403", "Hurontario Street"],
+    source: OSRM,
+  },
+  {
+    areaSlug: "milton",
+    areaName: "Milton",
+    distanceKm: 33.4,
+    driveMinutesLow: 27,
+    driveMinutesHigh: 41,
+    measuredFrom: "downtown Milton",
+    mainRoads: ["Highway 401", "Highway 403", "Hurontario Street"],
+    source: OSRM,
+  },
+];
+
+export function requireAreaTravel(areaSlug: string): AreaRoute {
   const t = AREA_TRAVEL.find((a) => a.areaSlug === areaSlug);
   if (!t) {
     throw new Error(

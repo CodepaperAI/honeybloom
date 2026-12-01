@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { BookingBand } from "@/components/BookingBand";
+import { CalendarCheck, HeartHandshake, ShieldCheck } from "lucide-react";
 import { PricingMenu } from "@/components/PricingMenu";
-import { ServiceCards } from "@/components/ServiceCards";
 import { ServiceDetails } from "@/components/ServiceDetails";
-import { menuGroups, services, siteUrl } from "@/lib/site";
+import { BookBtn, CallBtn, PageHero, SectionHead } from "@/components/ui";
+import { appointmentNotes, services, siteUrl, stockPhotos } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Services & Pricing",
@@ -31,55 +30,87 @@ const servicesJsonLd = {
   })),
 };
 
+const NOTE_ICONS = [CalendarCheck, HeartHandshake, ShieldCheck];
+
 export default function ServicesPage() {
   return (
-    <main id="main">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }} />
 
-      <section className="section services-overview-section">
-        <div className="section-heading services-heading-wide">
-          <p className="eyebrow">Treatment categories</p>
-          <h2>Beauty treatments with a precise, personal touch.</h2>
+      <PageHero
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Services", href: "/services" },
+        ]}
+        eyebrow="Services and pricing"
+        title={
+          <>
+            Beauty treatments with a <em>precise, personal touch.</em>
+          </>
+        }
+        lead="Brows, lashes, skin, waxing, threading, tinting, henna and makeup. Every treatment begins with a consultation, and every price is listed."
+        chips={[
+          { label: "Treatments", href: "#treatments" },
+          { label: "Full menu", href: "#menu" },
+          { label: "Good to know", href: "#notes" },
+        ]}
+        media={{ ...stockPhotos.threading, position: "50% 40%" }}
+      />
+
+      <section className="section" id="treatments" aria-label="Treatments">
+        <div className="container">
+          <ServiceDetails />
         </div>
-        <ServiceCards />
       </section>
 
-      <section className="section">
-        <div className="section-heading">
-          <p className="eyebrow">What to book</p>
-          <h2>Choose by your beauty goal.</h2>
-          <p>Use these descriptions to understand which service may fit your routine.</p>
+      <section className="section section--cream" id="menu" aria-labelledby="menu-title">
+        <div className="container">
+          <SectionHead
+            eyebrow="Menu"
+            title={
+              <>
+                The complete <em>price list.</em>
+              </>
+            }
+            id="menu-title"
+            lead="Prices are based on the Honey Bloom Beauty menu and may vary by treatment needs or design detail."
+            link={
+              <div className="btn-row">
+                <BookBtn cls="btn btn--whatsapp btn--sm" />
+                <CallBtn cls="btn btn--ghost btn--sm" label="Call" />
+              </div>
+            }
+          />
+          <PricingMenu />
         </div>
-        <ServiceDetails />
       </section>
 
-      <section className="section pricing-section" aria-labelledby="pricing-title">
-        <div className="section-heading">
-          <p className="eyebrow">Menu</p>
-          <h2 id="pricing-title">Popular service pricing.</h2>
-          <p>
-            Prices are based on the provided Honey Bloom Beauty menu and may vary by treatment needs or design detail.
-          </p>
-        </div>
-        <PricingMenu />
-      </section>
-
-      <section className="section">
-        <div className="page-card">
-          <h3>Service groups at a glance</h3>
-          <p>
-            {menuGroups.map((group) => group.title).join(", ")}. Detailed consultations help confirm the best option
-            for your goals.
-          </p>
-          <div className="inline-links">
-            <Link href="/booking">Booking information</Link>
-            <Link href="/faqs">Service FAQs</Link>
-            <Link href="/contact">Contact studio</Link>
+      <section className="section" id="notes" aria-labelledby="notes-title">
+        <div className="container">
+          <SectionHead
+            eyebrow="Good to know"
+            title={
+              <>
+                A smoother visit starts <em>before the chair.</em>
+              </>
+            }
+            id="notes-title"
+            align="center"
+          />
+          <div className="info-cards" data-reveal-group="">
+            {appointmentNotes.map((note, i) => {
+              const Icon = NOTE_ICONS[i % NOTE_ICONS.length];
+              return (
+                <article className="info-card" key={note.title}>
+                  <Icon className="icon" aria-hidden="true" />
+                  <h3>{note.title}</h3>
+                  <p>{note.text}</p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
-
-      <BookingBand />
-    </main>
+    </>
   );
 }

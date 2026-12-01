@@ -26,6 +26,15 @@
 import type { LandingPage } from "./types";
 import { imgs } from "./images";
 import { priceGroup, requirePrice } from "./facts";
+// Relative, not "@/lib/site": next.config.ts loads this file for the quality
+// gate, and its loader does not resolve path aliases.
+import { offers } from "../../lib/site";
+
+// The limited-time threading price (src/lib/site.ts → offers). When the offer
+// is switched off every line below falls back to the menu price by itself.
+const THREAD_OFFER = offers.threading.active;
+const BROW_THREADING = THREAD_OFFER ? offers.threading.price : requirePrice("Threading", "Threading");
+const FIRST_VISIT = offers.firstVisit.active ? `, and new clients get ${offers.firstVisit.percent}% off their first visit` : "";
 
 export const servicePages: LandingPage[] = [
   // -------------------------------------------------------------------------
@@ -164,16 +173,22 @@ export const servicePages: LandingPage[] = [
     family: "service",
     serviceSlug: "eyebrow-threading-mississauga",
     pathname: "/services/eyebrow-threading-mississauga",
-    title: "Eyebrow Threading in Mississauga from $10 | Honey Bloom Beauty",
-    metaDescription:
-      "Eyebrow threading in Mississauga from $10, full face $35. Precise cotton-thread hair removal for brows, lip, chin and cheeks. Published prices, no packages.",
+    title: THREAD_OFFER
+      ? `Eyebrow Threading in Mississauga, Just ${offers.threading.price} | Honey Bloom Beauty`
+      : `Eyebrow Threading in Mississauga from ${requirePrice("Threading", "Threading")} | Honey Bloom Beauty`,
+    metaDescription: THREAD_OFFER
+      ? `Eyebrow threading in Mississauga for just ${offers.threading.price} for a limited time (regular ${requirePrice("Threading", "Threading")}). Full face ${requirePrice("Threading", "Full Face")}. Book on WhatsApp at 50 Sussex Gate.`
+      : `Eyebrow threading in Mississauga from ${requirePrice("Threading", "Threading")}, full face ${requirePrice("Threading", "Full Face")}. Precise cotton-thread hair removal for brows, lip, chin and cheeks. Published prices.`,
     h1: "Eyebrow Threading in Mississauga",
     navLabel: "Eyebrow Threading",
     intro:
       "Threading removes hair with a twisted cotton thread rolled across the skin, catching hairs in the twist and lifting them out at the root. Nothing is applied to the skin — no wax, no heat, no adhesive — which is why it stays workable for people who react to waxing or who use retinoids and acids that make skin too fragile to wax. Brow threading at Honey Bloom Beauty is " +
-      requirePrice("Threading", "Threading") +
+      (THREAD_OFFER
+        ? `${BROW_THREADING} for a limited time (regular ${requirePrice("Threading", "Threading")})`
+        : BROW_THREADING) +
       ", and a full face is " +
       requirePrice("Threading", "Full Face") +
+      FIRST_VISIT +
       ".",
     sections: [
       {
@@ -250,14 +265,20 @@ export const servicePages: LandingPage[] = [
     ],
     priceTable: {
       caption: "Published threading prices at Honey Bloom Beauty",
-      rows: priceGroup("Threading"),
+      rows: priceGroup("Threading").map((r) =>
+        THREAD_OFFER && r.label === offers.threading.menuItem
+          ? { label: "Eyebrow threading", price: offers.threading.price, note: `${offers.threading.badge} offer, regular ${r.price}` }
+          : r,
+      ),
     },
     faqs: [
       {
         question: "How much is eyebrow threading in Mississauga?",
         answer:
           "Brow threading at Honey Bloom Beauty is " +
-          requirePrice("Threading", "Threading") +
+          (THREAD_OFFER
+            ? `${BROW_THREADING} for a limited time (regular ${requirePrice("Threading", "Threading")})`
+            : BROW_THREADING) +
           ". A full face is " +
           requirePrice("Threading", "Full Face") +
           ", and individual areas such as upper lip start at " +
@@ -297,12 +318,7 @@ export const servicePages: LandingPage[] = [
     ctaHeading: "Book eyebrow threading in Mississauga",
     ctaBody:
       "Threading appointments are short, so they are easy to fit in. Message on WhatsApp or call to ask what is available. If you are growing your brows out or want to change the shape rather than maintain it, mention that when you book so enough time is set aside.",
-    images: imgs(
-      "threadingInProgress",
-      "browShapingTweezers",
-      "lashLiftInProgress",
-      "facialClayMask"
-    ),
+    images: imgs("threadingInProgress", "browShapingTweezers", "studioRoomPortrait", "studioBedWindow"),
     related: [],
     entities: ["eyebrow threading", "threading", "brow shaping"],
     formSourceId: "service-eyebrow-threading-mississauga",
@@ -439,12 +455,7 @@ export const servicePages: LandingPage[] = [
     ctaHeading: "Book a facial in Mississauga",
     ctaBody:
       "Message Honey Bloom Beauty on WhatsApp, call, or send an enquiry describing what your skin has been doing lately. If you would rather have it looked at before committing to a particular treatment, ask for a consultation and start there.",
-    images: imgs(
-      "facialWarmTowel",
-      "facialClayMask",
-      "browShapingTweezers",
-      "lashLiftInProgress"
-    ),
+    images: imgs("facialWarmTowel", "facialClayMask", "studioWaxFacialStation", "studioRoomFront"),
     related: [],
     // "hydrafacial" belongs to its own dedicated service page — the overview
     // page should not outrank the specific one for the specific term.
@@ -861,12 +872,7 @@ export const servicePages: LandingPage[] = [
     ctaHeading: "Book a waxing appointment in Mississauga",
     ctaBody:
       "Message on WhatsApp or call with the areas you want and whether you would prefer the regular or Nufree system, so the right amount of time is set aside. If waxing has irritated your skin before, say so — that is exactly what the soy-based option is there for.",
-    images: imgs(
-      "legWaxingAmberWax",
-      "armWaxingAmberWax",
-      "facialWarmTowel",
-      "threadingInProgress"
-    ),
+    images: imgs("legWaxingAmberWax", "armWaxingAmberWax", "studioWaxFacialStation", "studioTreatmentRoom"),
     related: [],
     // "brazilian wax" belongs to the dedicated Brazilian page below — one
     // destination per phrase, enforced by the gate's duplicate-entity rule.
@@ -1280,12 +1286,7 @@ export const servicePages: LandingPage[] = [
     ctaHeading: "Book a Brazilian wax in Mississauga",
     ctaBody:
       "If it is your first time, say so when you message — the appointment is paced differently and you will get the preparation advice up front. Mention whether you would prefer the regular or Nufree system, or ask which suits your skin.",
-    images: imgs(
-      "legWaxingAmberWax",
-      "armWaxingAmberWax",
-      "facialWarmTowel",
-      "browShapingTweezers"
-    ),
+    images: imgs("studioTreatmentRoom", "legWaxingAmberWax", "studioWaxFacialStation", "studioHelloBeautiful"),
     related: [],
     entities: ["brazilian wax", "brazilian waxing", "bikini wax"],
     formSourceId: "service-brazilian-waxing-mississauga",
@@ -1417,12 +1418,7 @@ export const servicePages: LandingPage[] = [
     ctaHeading: "Book a HydraFacial in Mississauga",
     ctaBody:
       "Message on WhatsApp or call, and describe what your skin has been doing lately so the treatment can be confirmed as the right one. If you are booking around an event, mention the date and the timing can be planned properly.",
-    images: imgs(
-      "facialWarmTowel",
-      "facialClayMask",
-      "lashLiftInProgress",
-      "browShapingTweezers"
-    ),
+    images: imgs("facialWarmTowel", "studioWaxFacialStation", "facialClayMask", "studioBedPortrait"),
     related: [],
     entities: ["hydrafacial", "hydra facial"],
     formSourceId: "service-hydrafacial-mississauga",

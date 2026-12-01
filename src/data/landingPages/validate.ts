@@ -31,7 +31,8 @@ export const DEFAULT_THRESHOLDS: Thresholds = {
   minFaqs: 5,
   // Deliberately 4, not the usual 6.
   //
-  // The honest image pool is 11 photos. Forcing 6 unique per page would mean
+  // The honest image pool is 11 treatment photos plus 8 first-party room photos
+  // (added 2026-12-01). Forcing 6 unique per page would mean
   // padding a facial page with henna photos to hit a number — which is worse
   // for the visitor than four relevant ones, and the gate exists to enforce
   // quality, not box-ticking. RAISE THIS TO 6 once the licensed stock in

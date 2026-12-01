@@ -151,29 +151,29 @@ export function ContactForm({ sourceId }: ContactFormProps) {
           onUnavailable={() => setTurnstileToken("")}
         />
       ) : (
-        <p style={{ color: "red", fontSize: "0.875rem", marginBottom: "1rem", fontWeight: 500 }}>
+        <p className="form-msg form-msg--err" role="alert">
           The inquiry form is not fully configured. Please call us at{" "}
           <a href={contact.phoneHref}>{contact.phone}</a>.
         </p>
       )}
 
       {status === "success" && (
-        <p style={{ color: "#32573f", fontSize: "0.875rem", marginBottom: "1rem", fontWeight: 500 }}>
+        <p className="form-msg form-msg--ok" role="status">
           Your inquiry has been sent! We will be in touch soon.
         </p>
       )}
       {status === "error" && (
-        <p style={{ color: "red", fontSize: "0.875rem", marginBottom: "1rem", fontWeight: 500 }}>
+        <p className="form-msg form-msg--err" role="alert">
           {errorMessage || "Something went wrong. Please try again or contact us directly."}
         </p>
       )}
 
       <button
-        className="button button-primary"
+        className="btn btn--primary"
         type="submit"
         disabled={status === "submitting" || !turnstileToken}
       >
-        <Send aria-hidden="true" size={17} />
+        <Send className="icon" aria-hidden="true" />
         {status === "submitting" ? "Sending..." : "Send inquiry"}
       </button>
     </form>

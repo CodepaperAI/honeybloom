@@ -14,7 +14,6 @@
 //    invisible to crawlers that do not execute JS, which is the exact class of
 //    defect this project was brought in to fix.
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -41,6 +40,7 @@ import {
 import { contact } from "@/lib/site";
 import type { LandingPage } from "@/data/landingPages/types";
 import type { LinkedContent, LinkSegment } from "@/data/landingPages/linking";
+import { FaqItems, PageHero, PriceList, SectionHead } from "@/components/ui";
 
 // Explicit map, not `import * as Icons` — a namespace import pulls the whole
 // lucide package into this client bundle. Keys mirror iconRegistry in
@@ -120,56 +120,6 @@ function Segments({ segments }: { segments: LinkSegment[] }) {
   );
 }
 
-/** Sticky CTA bar, shown past ~35% scroll and dismissible. */
-function StickyCta({ page }: { page: LandingPage }) {
-  const [visible, setVisible] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
-
-  useEffect(() => {
-    function onScroll() {
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - doc.clientHeight;
-      if (max <= 0) return;
-      setVisible(doc.scrollTop / max > 0.35);
-    }
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  if (dismissed || !visible) return null;
-
-  return (
-    <div className="landing-sticky-cta" role="complementary" aria-label="Book this service">
-      <span className="landing-sticky-cta-text">{page.ctaHeading}</span>
-      <span className="landing-sticky-cta-actions">
-        <a
-          className="button button-primary"
-          href={contact.whatsAppHref}
-          onClick={() => track("sticky-bar", page.formSourceId)}
-        >
-          <MessageCircle aria-hidden="true" size={16} /> WhatsApp
-        </a>
-        <a
-          className="button button-secondary"
-          href={contact.phoneHref}
-          onClick={() => track("sticky-bar", page.formSourceId)}
-        >
-          <Phone aria-hidden="true" size={16} /> Call
-        </a>
-        <button
-          type="button"
-          className="landing-sticky-cta-close"
-          aria-label="Dismiss booking bar"
-          onClick={() => setDismissed(true)}
-        >
-          ×
-        </button>
-      </span>
-    </div>
-  );
-}
-
 function CtaBlock({
   page,
   location,
@@ -182,29 +132,17 @@ function CtaBlock({
   body: string;
 }) {
   return (
-    <div className="landing-cta">
+    <div className="landing-cta" data-reveal="">
       <h2>{heading}</h2>
       <p>{body}</p>
-      <div className="booking-actions">
-        <a
-          className="button button-whatsapp"
-          href={contact.whatsAppHref}
-          onClick={() => track(location, page.formSourceId)}
-        >
-          <MessageCircle aria-hidden="true" size={17} /> Message on WhatsApp
+      <div className="btn-row">
+        <a className="btn btn--whatsapp" href={contact.whatsAppHref} onClick={() => track(location, page.formSourceId)}>
+          <MessageCircle className="icon" aria-hidden="true" /> Message on WhatsApp
         </a>
-        <a
-          className="button button-primary"
-          href={contact.phoneHref}
-          onClick={() => track(location, page.formSourceId)}
-        >
-          <Phone aria-hidden="true" size={17} /> {contact.phone}
+        <a className="btn btn--primary" href={contact.phoneHref} onClick={() => track(location, page.formSourceId)}>
+          <Phone className="icon" aria-hidden="true" /> {contact.phone}
         </a>
-        <Link
-          className="button button-secondary"
-          href="/contact#enquiry"
-          onClick={() => track(location, page.formSourceId)}
-        >
+        <Link className="btn btn--ghost" href="/contact#enquiry" onClick={() => track(location, page.formSourceId)}>
           Send an enquiry
         </Link>
       </div>
@@ -212,190 +150,186 @@ function CtaBlock({
   );
 }
 
+// First-party photos of the actual room (see images.ts VERIFIED.studio*).
+const isStudio = (src: string) => src.startsWith("/images/studio/");
+const STUDIO_CAPTION = `Our treatment room at ${contact.shortAddress}, ${contact.city}`;
+
+const FAMILY_LABEL: Record<LandingPage["family"], string> = { service: "Service", guide: "Guide", area: "Areas we serve" };
+
 export function LandingTemplate({ page, linked, related }: LandingTemplateProps) {
   const [hero, ...gallery] = page.images;
+  const sidePhoto = gallery[0] ?? hero;
+  const morePhotos = gallery.slice(1);
+  const parent =
+    page.family === "guide"
+      ? { name: "FAQs", href: "/faqs" }
+      : page.family === "area"
+        ? { name: "Areas we serve", href: "/areas" }
+        : { name: "Services", href: "/services" };
+  const crumbs = [{ name: "Home", href: "/" }, parent, { name: page.navLabel, href: page.pathname }];
 
   return (
-    <main id="main" className="landing-page">
-      <section className="section landing-hero">
-        <div className="landing-hero-copy">
-          <p className="eyebrow">
-            {page.family === "service"
-              ? "Service"
-              : page.family === "guide"
-                ? "Guide"
-                : "Service area"}
-          </p>
-          <h1>{page.h1}</h1>
-          <p className="landing-intro">
-            <Segments segments={linked.intro} />
-          </p>
-          <div className="booking-actions">
-            <a
-              className="button button-whatsapp"
-              href={contact.whatsAppHref}
-              onClick={() => track("hero", page.formSourceId)}
-            >
-              <MessageCircle aria-hidden="true" size={17} /> Book on WhatsApp
+    <div className="landing-page">
+      <PageHero
+        crumbs={crumbs}
+        eyebrow={FAMILY_LABEL[page.family]}
+        title={page.h1}
+        lead={<Segments segments={linked.intro} />}
+        meta={
+          <span>
+            <MapPin className="icon" aria-hidden="true" /> {contact.address}
+          </span>
+        }
+        actions={
+          <>
+            <a className="btn btn--whatsapp" href={contact.whatsAppHref} onClick={() => track("hero", page.formSourceId)}>
+              <MessageCircle className="icon" aria-hidden="true" /> Book on WhatsApp
             </a>
-            <a
-              className="button button-secondary"
-              href={contact.phoneHref}
-              onClick={() => track("hero", page.formSourceId)}
-            >
-              <Phone aria-hidden="true" size={17} /> {contact.phone}
+            <a className="btn btn--ghost" href={contact.phoneHref} onClick={() => track("hero", page.formSourceId)}>
+              <Phone className="icon" aria-hidden="true" /> {contact.phone}
             </a>
+          </>
+        }
+        media={hero ? { src: hero.src, alt: hero.alt } : undefined}
+      />
+
+      {/* Body copy in one readable column beside a sticky photo. */}
+      <section className="section" aria-label={page.h1}>
+        <div className="container split split--top">
+          <div className="split__body landing-copy">
+            {linked.sections.map((section) => (
+              <div className="landing-copy__item" key={section.heading} data-reveal="">
+                <h2>{section.heading}</h2>
+                <p>
+                  <Segments segments={section.body} />
+                </p>
+              </div>
+            ))}
           </div>
-          <p className="landing-address">
-            <MapPin aria-hidden="true" size={15} /> {contact.address}
-          </p>
+          {sidePhoto && (
+            <div className="split__media">
+              <figure className="landing-figure">
+                <div className="media media--portrait" data-reveal-img="">
+                  <Image src={sidePhoto.src} alt={sidePhoto.alt} width={900} height={1125} sizes="(min-width: 900px) 45vw, 92vw" />
+                </div>
+                {isStudio(sidePhoto.src) && <figcaption>{STUDIO_CAPTION}</figcaption>}
+              </figure>
+            </div>
+          )}
         </div>
-        {hero && (
-          <figure className="landing-hero-photo">
-            <Image
-              src={hero.src}
-              alt={hero.alt}
-              width={900}
-              height={680}
-              loading="eager"
-              fetchPriority="high"
-              sizes="(max-width: 900px) 100vw, 44vw"
-            />
-          </figure>
-        )}
       </section>
 
-      {/* Body copy runs in a single readable measure rather than beside a photo.
-          Pairing every section with an image left an empty column whenever the
-          section count and image count disagreed, and a tall portrait next to a
-          short paragraph opened a large vertical gap. Images get their own
-          section below instead. */}
-      <section className="section landing-body">
-        {linked.sections.map((section) => (
-          <div className="landing-section-body" key={section.heading}>
-            <h2>{section.heading}</h2>
-            <p>
-              <Segments segments={section.body} />
-            </p>
-          </div>
-        ))}
-      </section>
-
-      {gallery.length > 0 && (
-        <section className="section landing-gallery">
-          <div className="landing-gallery-grid">
-            {gallery.map((g) => (
-              <figure key={g.src}>
-                <Image
-                  src={g.src}
-                  alt={g.alt}
-                  width={900}
-                  height={680}
-                  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                />
+      {morePhotos.length > 0 && (
+        <section className="section section--flush-top" aria-label="Photos">
+          <div className="container landing-gallery" data-reveal-group="">
+            {morePhotos.map((g) => (
+              <figure className="landing-figure" key={g.src}>
+                <div className="media" data-reveal-img="">
+                  <Image src={g.src} alt={g.alt} width={900} height={680} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw" />
+                </div>
+                {isStudio(g.src) && <figcaption>{STUDIO_CAPTION}</figcaption>}
               </figure>
             ))}
           </div>
         </section>
       )}
 
-      <section className="section landing-benefits">
-        <div className="detail-grid">
-          {page.benefits.map((b) => {
-            const Icon = ICONS[b.icon];
-            return (
-              <article className="detail-card" key={b.title}>
-                <Icon aria-hidden="true" size={22} />
-                <h3>{b.title}</h3>
-                <p>{b.description}</p>
-              </article>
-            );
-          })}
+      <section className="section section--cream" aria-labelledby="landing-benefits">
+        <div className="container">
+          <SectionHead
+            eyebrow="Why clients choose it"
+            title={
+              <>
+                What to <em>expect.</em>
+              </>
+            }
+            id="landing-benefits"
+            align="center"
+          />
+          <div className="info-cards" data-reveal-group="">
+            {page.benefits.map((b) => {
+              const Icon = ICONS[b.icon];
+              return (
+                <article className="info-card" key={b.title}>
+                  <Icon className="icon" aria-hidden="true" />
+                  <h3>{b.title}</h3>
+                  <p>{b.description}</p>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
       {page.priceTable && (
-        <section className="section pricing-section" aria-labelledby="landing-prices">
-          <div className="section-heading">
-            <p className="eyebrow">Published pricing</p>
-            <h2 id="landing-prices">{page.priceTable.caption}</h2>
-          </div>
-          <div className="landing-price-table-wrap">
-            <table className="landing-price-table">
-              <tbody>
-                {page.priceTable.rows.map((r) => (
-                  <tr key={r.label}>
-                    <th scope="row">
-                      {r.label}
-                      {r.note && <span className="landing-price-note">{r.note}</span>}
-                    </th>
-                    <td>{r.price}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+        <section className="section" aria-labelledby="landing-prices">
+          <div className="container">
+            <SectionHead eyebrow="Published pricing" title={page.priceTable.caption} id="landing-prices" />
+            <PriceList rows={page.priceTable.rows.map((r) => ({ name: r.label, price: r.price, meta: r.note }))} />
 
-          {/* Peak-intent CTA: the moment someone has just read the price is when
-              they are closest to deciding, and it is the surface most sites
-              leave empty. */}
-          <CtaBlock
-            page={page}
-            location="after-price-table"
-            heading="Ready to book this?"
-            body="Prices above are the published rates. Message or call to check availability — you will get a straight answer on timing and what the appointment involves."
-          />
+            {/* Peak-intent CTA: the moment someone has just read the price is when
+                they are closest to deciding, and it is the surface most sites
+                leave empty. */}
+            <CtaBlock
+              page={page}
+              location="after-price-table"
+              heading="Ready to book this?"
+              body="Prices above are the published rates. Message or call to check availability and you will get a straight answer on timing and what the appointment involves."
+            />
+          </div>
         </section>
       )}
 
-      <section className="section landing-faqs" aria-labelledby="landing-faq-title">
-        <div className="section-heading">
-          <p className="eyebrow">Questions</p>
-          <h2 id="landing-faq-title">Frequently asked</h2>
-        </div>
-        {/* Native details/summary, not an accordion component. A JS accordion
-            unmounts closed content, so the answers would be absent from the
-            server-rendered HTML — fatal on a page whose purpose is answering
-            these questions. This works before hydration and is fully crawlable. */}
-        <div className="faq-list">
-          {page.faqs.map((f) => (
-            <details key={f.question}>
-              <summary>{f.question}</summary>
-              <p>{f.answer}</p>
-            </details>
-          ))}
+      <section className={`section${page.priceTable ? " section--cream" : ""}`} aria-labelledby="landing-faq-title">
+        <div className="container">
+          <SectionHead
+            eyebrow="Questions"
+            title={
+              <>
+                Frequently <em>asked.</em>
+              </>
+            }
+            id="landing-faq-title"
+          />
+          {/* Native details/summary: the answers are in the server-rendered HTML,
+              open before hydration and are fully crawlable. */}
+          <div className="faq-single" data-reveal="">
+            <FaqItems items={page.faqs} />
+          </div>
+          <CtaBlock page={page} location="closing" heading={page.ctaHeading} body={page.ctaBody} />
         </div>
       </section>
 
       {related.length > 0 && (
-        <section className="section landing-related">
-          <div className="section-heading">
-            <p className="eyebrow">Related</p>
-            <h2>You might also be looking for</h2>
-          </div>
-          <div className="detail-grid">
-            {related.map((r) => (
-              <article className="detail-card" key={r.slug}>
-                <h3>
-                  <Link href={r.pathname}>{r.h1}</Link>
-                </h3>
-                <p>{r.metaDescription}</p>
-              </article>
-            ))}
+        <section className="section" aria-labelledby="landing-related">
+          <div className="container">
+            <SectionHead
+              eyebrow="Related"
+              title={
+                <>
+                  You might also be <em>looking for.</em>
+                </>
+              }
+              id="landing-related"
+            />
+            <div className="post-list" data-batch="">
+              {related.map((r) => (
+                <article className="post-card" key={r.slug}>
+                  <div className="post-card__body">
+                    <span className="post-card__cat">{FAMILY_LABEL[r.family]}</span>
+                    <h3 className="post-card__title">
+                      <Link className="post-card__link" href={r.pathname}>
+                        {r.h1}
+                      </Link>
+                    </h3>
+                    <p>{r.metaDescription}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       )}
-
-      <section className="section landing-closing" id="enquiry">
-        <CtaBlock
-          page={page}
-          location="closing"
-          heading={page.ctaHeading}
-          body={page.ctaBody}
-        />
-      </section>
-
-      <StickyCta page={page} />
-    </main>
+    </div>
   );
 }

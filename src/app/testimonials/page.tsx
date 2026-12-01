@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import { TestimonialsGrid } from "@/components/TestimonialsGrid";
-import { promises } from "@/lib/site";
+import { BookBtn, EmailBtn, PageHero, SectionHead } from "@/components/ui";
+import { promises, stockPhotos } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Testimonials",
@@ -14,45 +15,75 @@ export const metadata: Metadata = {
 
 export default function TestimonialsPage() {
   return (
-    <main id="main">
-      <section className="page-hero">
-        <p className="eyebrow">Testimonials</p>
-        <h1>Client feedback, handled with care.</h1>
-        
-      </section>
+    <>
+      <PageHero
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Client stories", href: "/testimonials" },
+        ]}
+        eyebrow="Testimonials"
+        title={
+          <>
+            Client feedback, <em>handled with care.</em>
+          </>
+        }
+        lead="What clients say after their brow, lash, facial, threading, waxing and henna appointments."
+      />
 
-      <section className="section">
-        <TestimonialsGrid />
-      </section>
-
-      <section className="section">
-        <div className="section-heading">
-          <p className="eyebrow">Client care promise</p>
-          <h2>What the experience is built around.</h2>
-        </div>
-        <div className="promise-grid">
-          {promises.map((promise) => (
-            <article key={promise.title}>
-              <h3>{promise.title}</h3>
-              <p>{promise.text}</p>
-            </article>
-          ))}
+      <section className="section" aria-labelledby="reviews-title">
+        <div className="container">
+          <TestimonialsGrid id="reviews-title" />
         </div>
       </section>
 
-      <section className="section">
-        <div className="page-card">
-          <h3>Share your Honey Bloom experience</h3>
-          <p>
-            Loved your brows, lashes, facial, threading, waxing, or henna appointment? Send a note to the studio so your
-            experience can help future clients choose the right service.
-          </p>
-          <div className="inline-links">
-            <Link href="/gallery">See gallery</Link>
-            <Link href="/contact">Contact studio</Link>
+      <section className="section section--cream" aria-labelledby="promise-title">
+        <div className="container">
+          <SectionHead
+            eyebrow="Client care promise"
+            title={
+              <>
+                What the experience is <em>built around.</em>
+              </>
+            }
+            id="promise-title"
+          />
+          <div className="values values--3" data-reveal-group="">
+            {promises.map((p, i) => (
+              <div className="value" key={p.title}>
+                <span className="value__num">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
-    </main>
+
+      <section className="section" aria-labelledby="share-title">
+        <div className="container split">
+          <div className="split__body">
+            <p className="eyebrow" data-reveal="">
+              Share your experience
+            </p>
+            <h2 className="h2" id="share-title" data-split="">
+              Loved your <em>appointment?</em>
+            </h2>
+            <p className="lead" data-reveal="">
+              Loved your brows, lashes, facial, threading, waxing, or henna appointment? Send a note to the studio so your
+              experience can help future clients choose the right service.
+            </p>
+            <div className="btn-row" data-reveal="">
+              <BookBtn label="Send a WhatsApp note" />
+              <EmailBtn />
+            </div>
+          </div>
+          <div className="split__media">
+            <div className="media media--landscape" data-reveal-img="">
+              <Image src={stockPhotos.lashes.src} alt={stockPhotos.lashes.alt} width={1024} height={683} sizes="(min-width: 900px) 45vw, 92vw" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

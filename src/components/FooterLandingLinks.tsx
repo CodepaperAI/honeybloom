@@ -20,37 +20,26 @@ export function FooterLandingLinks({ groups }: { groups: FooterNavGroup[] }) {
   const pathname = usePathname();
 
   return (
-    <div className="footer-columns">
+    <>
       {groups.map((group) => (
-        <div
-          // A long list splits into two sub-columns rather than running as one
-          // tall stack beside a short one. CSS cannot branch on item count, so
-          // the decision is made here.
-          className={group.links.length > 6 ? "footer-column footer-column-split" : "footer-column"}
-          key={group.title}
-        >
-          <h2 className="footer-column-title">{group.title}</h2>
-          <ul>
-            {group.links.map((link) => {
-              const isCurrent = pathname === link.href;
-              return (
-                <li key={link.href}>
-                  {isCurrent ? (
-                    // The page you are already on is shown as plain text.
-                    // Self-links are dead weight in the link graph and read as
-                    // a mistake to anyone who clicks one.
-                    <span className="footer-column-current" aria-current="page">
-                      {link.label}
-                    </span>
-                  ) : (
-                    <Link href={link.href}>{link.label}</Link>
-                  )}
-                </li>
-              );
-            })}
+        <nav aria-label={`Footer ${group.title.toLowerCase()}`} key={group.title}>
+          <h2 className="footer-title">{group.title}</h2>
+          <ul className="footer-links">
+            {group.links.map((link) => (
+              <li key={link.href}>
+                {pathname === link.href ? (
+                  // The page you are already on is shown as plain text.
+                  // Self-links are dead weight in the link graph and read as
+                  // a mistake to anyone who clicks one.
+                  <span aria-current="page">{link.label}</span>
+                ) : (
+                  <Link href={link.href}>{link.label}</Link>
+                )}
+              </li>
+            ))}
           </ul>
-        </div>
+        </nav>
       ))}
-    </div>
+    </>
   );
 }

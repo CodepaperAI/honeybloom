@@ -50,53 +50,72 @@ export default async function BlogPostPage({ params }: BlogParams) {
   const date = formatBlogDate(post);
 
   return (
-    <main id="main">
-      <article className="blog-article">
-        <header className="blog-article-header">
-          <Link className="blog-back-link" href="/blog">
-            <ArrowLeft aria-hidden="true" size={15} />
-            <span>All articles</span>
-          </Link>
-          <p className="eyebrow">{category}</p>
-          <h1>{post.title}</h1>
-          <div className="blog-article-meta">
+    <article>
+      <section className="page-hero" data-hero="">
+        <div className="container">
+          <nav className="breadcrumb" aria-label="Breadcrumb" data-hero-fade="">
+            <ol>
+              <li>
+                <Link href="/">Home</Link>
+              </li>
+              <li>
+                <Link href="/blog">Journal</Link>
+              </li>
+              <li>
+                <span aria-current="page">{category}</span>
+              </li>
+            </ol>
+          </nav>
+          <p className="eyebrow" data-hero-fade="">
+            {category}
+          </p>
+          <h1 className="h1 page-hero__title" data-hero-title="">
+            {post.title}
+          </h1>
+          <p className="post-meta" data-hero-fade="">
             {post.authorName ? <span>{post.authorName}</span> : null}
             {date ? <time dateTime={post.publishDate ?? post.createdAt}>{date}</time> : null}
-          </div>
-        </header>
-
-        {post.featuredImage ? (
-          <div className="blog-article-figure">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={post.featuredImage} alt={post.title} />
-          </div>
-        ) : null}
-
-        {post.content ? (
-          <div className="blog-content" dangerouslySetInnerHTML={{ __html: post.content }} />
-        ) : post.excerpt ? (
-          <div className="blog-content">
-            <p>{post.excerpt}</p>
-          </div>
-        ) : null}
-
-        {post.tags && post.tags.length > 0 ? (
-          <div className="blog-tags">
-            {post.tags.map((tag) => (
-              <span key={tag}>{tag}</span>
-            ))}
-          </div>
-        ) : null}
-
-        <div className="section-actions">
-          <Link className="button button-primary" href="/booking">
-            Book a visit
-          </Link>
-          <Link className="button button-secondary" href="/blog">
-            More articles
-          </Link>
+          </p>
         </div>
-      </article>
-    </main>
+        {post.featuredImage ? (
+          <div className="container page-hero__media">
+            <div className="media media--banner">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={post.featuredImage} alt={post.title} />
+            </div>
+          </div>
+        ) : null}
+      </section>
+
+      <section className="section">
+        <div className="container">
+          {post.content ? (
+            <div className="prose" dangerouslySetInnerHTML={{ __html: post.content }} />
+          ) : post.excerpt ? (
+            <div className="prose">
+              <p>{post.excerpt}</p>
+            </div>
+          ) : null}
+
+          {post.tags && post.tags.length > 0 ? (
+            <div className="tags">
+              {post.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
+          ) : null}
+
+          <div className="prose-foot">
+            <Link className="btn btn--primary" href="/booking">
+              Book a visit
+            </Link>
+            <Link className="btn btn--ghost" href="/blog">
+              <ArrowLeft className="icon" aria-hidden="true" />
+              More articles
+            </Link>
+          </div>
+        </div>
+      </section>
+    </article>
   );
 }

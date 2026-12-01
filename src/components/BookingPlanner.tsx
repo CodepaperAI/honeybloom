@@ -1,5 +1,5 @@
-import { CalendarDays } from "lucide-react";
-import { bookingSteps, services } from "@/lib/site";
+﻿import { CalendarDays } from "lucide-react";
+import { services } from "@/lib/site";
 
 const dateOptions = [
   ["06", "10"],
@@ -14,16 +14,7 @@ const timeOptions = ["10:00", "11:30", "1:00", "2:30", "4:00"];
 export function BookingPlanner() {
   return (
     <div className="booking-planner" aria-label="Appointment planning interface">
-      <div className="booking-step-rail">
-        {bookingSteps.map((step, index) => (
-          <div className="booking-step-item" key={step}>
-            <span>{String(index + 1).padStart(2, "0")}</span>
-            <p>{step}</p>
-          </div>
-        ))}
-      </div>
-
-      <div className="booking-scheduler">
+      <div className="booking-scheduler" data-reveal="">
         <div className="service-selector" aria-label="Service selection">
           {services.map((service, index) => (
             <label className="service-option-card" key={service.title}>
@@ -38,7 +29,7 @@ export function BookingPlanner() {
 
         <div className="calendar-panel" aria-label="Date and time selection">
           <div className="calendar-shell">
-            <CalendarDays aria-hidden="true" size={20} />
+            <CalendarDays className="icon" aria-hidden="true" />
             <div className="date-grid">
               {dateOptions.map(([month, day], index) => (
                 <label className="date-pill" key={`${month}-${day}`}>

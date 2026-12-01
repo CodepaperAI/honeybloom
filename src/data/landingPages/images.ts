@@ -70,6 +70,45 @@ export const VERIFIED = {
     src: "/images/stock-lash-application.webp",
     alt: "Eyelash extensions being applied one at a time with two pairs of tweezers",
   },
+
+  // ---- First-party: Honey Bloom's own treatment room, 50 Sussex Gate --------
+  // Sent by the client 2026-12-01 (WhatsApp). Each was opened before captioning.
+  // Room-only shots: no clients, no treatments. Re-encoded without metadata.
+  // Two were cropped on purpose: studio-wax-facial-station drops a framed diploma
+  // with a person's name and a reflection in the cabinet glass; studio-led-lamp
+  // drops a named certificate on the right wall. Don't swap in the uncropped files.
+  studioTreatmentRoom: {
+    src: "/images/studio/studio-treatment-room.jpg",
+    alt: "Honey Bloom's private treatment room: pink treatment bed with a faux-fur throw, white dresser with roll-on wax heaters, a facial machine and LED mask",
+  },
+  studioWaxFacialStation: {
+    src: "/images/studio/studio-wax-facial-station.jpg",
+    alt: "Treatment station with three roll-on wax heaters, a multi-function hydro-facial machine and an LED face mask under a lit mirror",
+  },
+  studioBedWindow: {
+    src: "/images/studio/studio-bed-window.jpg",
+    alt: "Pink treatment bed with a bolster and green cushion facing the window blinds, adjustable lamp beside it",
+  },
+  studioRoomFront: {
+    src: "/images/studio/studio-room-front.jpg",
+    alt: "The treatment room from the doorway: made-up pink bed, white dressers with gold handles, facial equipment and a floor lamp",
+  },
+  studioHelloBeautiful: {
+    src: "/images/studio/studio-hello-beautiful.jpg",
+    alt: "Treatment bed with a pink \"Hello, beautiful\" mat at its foot, lit mirror and facial machines on the dresser",
+  },
+  studioRoomPortrait: {
+    src: "/images/studio/studio-room-portrait.jpg",
+    alt: "Pink treatment bed beside a white dresser with wax heaters, an LED face mask and a facial machine, \"Hello, beautiful\" mat on the floor",
+  },
+  studioBedPortrait: {
+    src: "/images/studio/studio-bed-portrait.jpg",
+    alt: "Made-up pink treatment bed under an adjustable LED work lamp, white cabinets alongside",
+  },
+  studioLedLamp: {
+    src: "/images/studio/studio-led-lamp.jpg",
+    alt: "Treatment bed with a green cushion and an adjustable LED work lamp, glass-front cabinets to the right",
+  },
 } as const satisfies Record<string, PageImage>;
 
 export type VerifiedImageKey = keyof typeof VERIFIED;
@@ -93,7 +132,7 @@ export const DO_NOT_USE = {
     "Another studio's marketing image — the product bottle is visibly branded " +
     '"VELVET LASH STUDIO — Lift & Tint Specialist". Presenting it as Honey Bloom\'s ' +
     "own before/after misrepresents someone else's results and is a likely " +
-    "copyright problem. Currently live in GalleryGrid.tsx — needs removing.",
+    "copyright problem. Removed from the site 2026-12-01.",
 
   "/images/micro_shading.jpg":
     "Shows MICROBLADING, not microshading: a blade cutting linear hair strokes, " +
@@ -106,10 +145,18 @@ export const DO_NOT_USE = {
     "Shows a full-body oil MASSAGE. Not a service on the menu — using it implies " +
     "the salon offers massage.",
 
-  "/images/aleks-Wude2F3CMss-unsplash.jpg": "Not yet verified — open it before use.",
-  "/images/milky-way-lashes-GEct9d7zgos-unsplash.jpg": "Not yet verified — open it before use.",
-  "/images/lash_lift.jpg": "Not yet verified — open it before use.",
-  "/images/lash_lift_new.jpg": "Not yet verified — open it before use.",
+  // Opened and checked 2026-12-01:
+  "/images/aleks-Wude2F3CMss-unsplash.jpg":
+    "Verified: an extreme close-up of a brown eye with mascara and a natural brow. " +
+    "It shows no treatment, so it is used ONLY as a decorative background (home hero, " +
+    'with alt=""). Never caption it as a Honey Bloom result.',
+  "/images/milky-way-lashes-GEct9d7zgos-unsplash.jpg":
+    "Verified: long, wispy lashes that read as EXTENSIONS. Honey Bloom does not offer " +
+    "extensions, so showing it as a result would misrepresent the service.",
+  "/images/lash_lift.jpg":
+    "Verified: lash EXTENSIONS being applied with two pairs of tweezers, not a lift.",
+  "/images/lash_lift_new.jpg":
+    "Verified: lash EXTENSIONS being applied with tweezers, not a lift.",
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -163,13 +210,8 @@ export const PLANNED: Record<string, PlannedImage> = {
     alt: "Esthetician applying a chemical peel solution to a client's face with a fan brush",
     spec: "Fan brush applying a clear solution. Client's eyes protected. Clinical but calm.",
   },
-  brazilianWaxRoom: {
-    src: "/images/waxing-treatment-room.jpg",
-    alt: "Clean private waxing treatment room with a covered table, fresh linens and supplies laid out",
-    spec:
-      "Room-only shot, no body. For the Brazilian page, where a discretion/hygiene image " +
-      "works far better than a treatment photo.",
-  },
+  // brazilianWaxRoom: fulfilled 2026-12-01 by the client's own room photo
+  // (VERIFIED.studioTreatmentRoom), now the Brazilian page's lead image.
 };
 
 /**
